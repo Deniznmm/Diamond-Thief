@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>دزد الماس</title>
+<meta name="claude:search" content="Diamond Thief, a 1v1 heist game in Persian and English of hiding and nerve. Each player hides five diamonds and five bombs in a 5 by 5 vault, then they raid each other's vault tile by tile, reading number clues and choosing when to run with the loot. A mix of minesweeper, battleship and push-your-luck, played on one device or against a practice thief. Glossy, animated casual mobile look with a raccoon and a fox over a violet city night.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-latin-400-normal.woff2);unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:100 900;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:100 900;src:url(fonts/vazirmatn-latin-wght-normal.woff2);unicode-range:U+0000-00FF;font-display:swap}
+:root{color-scheme:dark;--ink:#170b45;--edge:#a487ff;--p1:#4a2bb0;--p2:#2a1674;--well:#1a0c50;--a:#14c8e0;--a2:#0a7397;--b:#ff6a3d;--b2:#ab2c10;--gold:#ffc928;--soft:#d9ceff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color:#fff;font:16px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;background:#2a1382}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,button,.f{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h2,button,.f{text-shadow:0 2px 0 var(--ink)}p{margin:0}
+button,input{font-size:19px;color:#fff}
+button{position:relative;min-height:48px;padding:6px 18px;border:3px solid var(--edge);border-radius:18px;background:linear-gradient(#7a52ea,#4d2cc0);box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #ffffff55;cursor:pointer;transition:transform .08s}
+button:active:not(:disabled){transform:translateY(4px)}button:disabled{cursor:default}
+button.gold{border-color:#fff0a0;background:linear-gradient(#ffdc4a,#ff9d14);box-shadow:0 6px 0 #b34e00,0 9px 0 var(--ink),inset 0 3px 0 #ffffff80;text-shadow:0 2px 0 #8a3c00,0 0 3px #8a3c00}
+button.flat{background:none;border-color:transparent;box-shadow:none;color:var(--soft)}
+button.round{width:48px;padding:0;border-radius:50%;display:grid;place-items:center}.round svg{width:26px;height:26px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.panel{border:3px solid var(--edge);border-radius:26px;background:linear-gradient(var(--p1),var(--p2));box-shadow:0 0 0 4px var(--ink),0 11px 0 var(--ink),inset 0 3px 0 #ffffff30}
+label{font-size:14px;color:var(--soft)}input{width:100%;min-height:46px;border:0;border-radius:14px;background:var(--well);box-shadow:inset 0 3px 0 #0005;padding:4px 14px;font-family:Vazirmatn,Tahoma}input::placeholder{color:#a897dc}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes beam{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}@keyframes tw{50%{opacity:.25}}@keyframes shine{0%,70%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}@keyframes pulse{50%{transform:scale(1.035)}}
+.beam{transform-box:fill-box;transform-origin:50% 100%;animation:beam 6s ease-in-out infinite alternate}.beam.z{animation-duration:8s;animation-direction:alternate-reverse}#stars>*:nth-child(5n+1){animation:tw 2.6s infinite}#stars>*:nth-child(5n+3){animation:tw 3.7s infinite}
+button.gold{overflow:hidden}button.gold:not(:disabled)::after{content:'';position:absolute;inset:0 auto 0 0;width:32%;background:linear-gradient(90deg,#fff0,#ffffff85,#fff0);animation:shine 3.4s infinite}
+</style></head><body>
+<svg id="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="g1" x2="0" y2="1"><stop stop-color="#160b52"/><stop offset=".6" stop-color="#4a25c4"/><stop offset="1" stop-color="#9a52f0"/></linearGradient>
+<linearGradient id="g2" x2="0" y2="1"><stop stop-color="#fff6c0" stop-opacity="0"/><stop offset="1" stop-color="#fff6c0" stop-opacity=".34"/></linearGradient></defs>
+<path fill="url(#g1)" d="M-900-400h2200v1200H-900z"/><g id="stars" fill="#fff"></g>
+<path class="beam" fill="url(#g2)" d="M60 740L-70 120H70z"/><path class="beam z" fill="url(#g2)" d="M340 740L300 60h150z"/><g id="city"></g></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ca" viewBox="0 0 100 100"><g stroke="#170b45" stroke-width="4" stroke-linejoin="round">
+ <path d="M14 42L12 12l24 12zM86 42l2-30-24 12z" fill="#7d8bb5"/><path d="M50 18c26 0 42 16 42 38 0 14-18 34-42 34S8 70 8 56c0-22 16-38 42-38z" fill="#aab8dc"/></g>
+ <path d="M19 32l-2-12 11 6zM81 32l2-12-11 6z" fill="#ff9db8"/><path d="M50 22c-7 10-7 22-3 32h6c4-10 4-22-3-32z" fill="#7d8bb5"/>
+ <path d="M10 54c6-16 26-18 40-7 14-11 34-9 40 7-6 17-27 18-40 7-13 11-34 10-40-7z" fill="#170b45"/>
+ <path d="M50 58c14 2 22 10 20 17-3 9-11 13-20 13s-17-4-20-13c-2-7 6-15 20-17z" fill="#f4f6ff"/>
+ <circle cx="31" cy="53" r="9" fill="#fff"/><circle cx="69" cy="53" r="9" fill="#fff"/><circle cx="34" cy="54" r="4.500" fill="#170b45"/><circle cx="66" cy="54" r="4.500" fill="#170b45"/>
+ <path d="M20 43l20 5M80 43l-20 5" stroke="#170b45" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="65" rx="7" ry="5" fill="#170b45"/><path d="M38 75q10 9 24-1" stroke="#170b45" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+ <path d="M14 27Q50 4 86 27l-2 10Q50 16 16 37z" fill="#14c8e0" stroke="#170b45" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="cb" viewBox="0 0 100 100"><g stroke="#170b45" stroke-width="4" stroke-linejoin="round">
+ <path d="M12 50L10 8l30 18zM88 50l2-42-30 18z" fill="#e8541c"/><path d="M50 20c26 0 42 14 40 34-2 14-24 38-40 38S12 68 10 54c-2-20 14-34 40-34z" fill="#ff8a3c"/></g>
+ <path d="M18 34l-2-15 13 9zM82 34l2-15-13 9z" fill="#3a1560"/><path d="M12 58c12-2 26 4 38 16 12-12 26-18 38-16-4 13-24 32-38 32S16 71 12 58z" fill="#fff4e6"/>
+ <path d="M12 50c8-13 26-13 38-4 12-9 30-9 38 4-8 14-26 14-38 5-12 9-30 9-38-5z" fill="#3a1560"/>
+ <ellipse cx="32" cy="50" rx="9" ry="7" fill="#ffe45c"/><ellipse cx="68" cy="50" rx="9" ry="7" fill="#ffe45c"/><ellipse cx="34" cy="50" rx="3" ry="6" fill="#170b45"/><ellipse cx="66" cy="50" rx="3" ry="6" fill="#170b45"/>
+ <path d="M20 39l20 6M80 39l-20 6" stroke="#170b45" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="74" rx="7" ry="5" fill="#170b45"/><path d="M42 82q9 6 19-3" stroke="#170b45" stroke-width="3.500" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="gem" viewBox="0 0 100 100"><path d="M28 18h44l22 26-44 44L6 44z" fill="#2ab8ff" stroke="#170b45" stroke-width="6" stroke-linejoin="round"/><path d="M28 18l6 26H6zM72 18l-6 26h28z" fill="#8fe8ff"/><path d="M28 18h44l-6 26H34z" fill="#d8faff"/><path d="M34 44h32L50 88z" fill="#55d0ff"/><path d="M66 44h28L50 88z" fill="#0f86dd"/><path d="M22 34l6-9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="bomb" viewBox="0 0 100 100"><path d="M62 28q8-18 24-12" stroke="#d9a066" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 2l3 9 9 2-8 6 2 10-8-6-9 4 4-9-6-7 9-1z" fill="#ffc928" stroke="#170b45" stroke-width="2"/><path d="M50 24l18 6 3 12-22-6z" fill="#5a5178" stroke="#170b45" stroke-width="4"/><circle cx="44" cy="60" r="34" fill="#372a63" stroke="#170b45" stroke-width="5"/><path d="M20 52c3-10 10-16 19-18" stroke="#a99bdc" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M27 56l12 5m22-5l-12 5" stroke="#ff5a5a" stroke-width="6" stroke-linecap="round"/><path d="M33 76q11-9 22 0" stroke="#ff5a5a" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="coin" viewBox="0 0 100 100"><circle cx="50" cy="54" r="42" fill="#b8620a"/><circle cx="50" cy="48" r="42" fill="#ffc928"/><circle cx="50" cy="48" r="30" fill="#ffe16b" stroke="#e8960c" stroke-width="5"/><path d="M50 31l12 17-12 17-12-17z" fill="#e8960c"/></symbol>
+<symbol id="shield" viewBox="0 0 100 100"><path d="M50 6l36 12v28c0 24-16 40-36 48C30 86 14 70 14 46V18z" fill="#35d07f" stroke="#170b45" stroke-width="6" stroke-linejoin="round"/><path d="M50 6l36 12v28c0 24-16 40-36 48z" fill="#159a5c"/><path d="M32 48l13 14 24-28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ray" viewBox="0 0 100 100"><path d="M4 50Q50 2 96 50 50 98 4 50z" fill="#e9fbff" stroke="#170b45" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="21" fill="#14a8e0"/><circle cx="50" cy="50" r="10" fill="#170b45"/><circle cx="58" cy="42" r="5" fill="#fff"/></symbol>
+<symbol id="lens" viewBox="0 0 100 100"><path d="M64 64l26 26" stroke="#170b45" stroke-width="20" stroke-linecap="round"/><path d="M66 66l24 24" stroke="#ffc928" stroke-width="10" stroke-linecap="round"/><circle cx="42" cy="42" r="32" fill="#bdf0ff" stroke="#170b45" stroke-width="6"/><path d="M24 40q3-16 18-18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="key" viewBox="0 0 100 100"><path d="M46 50h46v22H78V60h-8v12H58V60H46z" fill="#ffc928" stroke="#170b45" stroke-width="5" stroke-linejoin="round"/><circle cx="29" cy="50" r="22" fill="#ffc928" stroke="#170b45" stroke-width="5"/><circle cx="27" cy="50" r="8" fill="#170b45"/></symbol>
+</defs></svg>
+
+<style>
+#home{min-height:100%;max-width:460px;margin:auto;padding:14px 16px 34px;display:grid;align-content:space-between;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top div{display:flex;gap:10px}
+#logo{display:block;width:100%;max-height:38vh;overflow:visible}#logo text{font-family:Lalezar,Tahoma;text-anchor:middle}:root[lang=en] .fa,:root[lang=fa] .en{display:none}.bob,.spin{transform-box:fill-box;transform-origin:center;animation:bob 3.2s ease-in-out infinite}.bob.y{animation-delay:-1.500s}.spin{animation:gem 4s ease-in-out infinite}@keyframes gem{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(9deg) scale(1.1)}}
+#home .panel{padding:16px;display:grid;gap:13px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--well);border-radius:20px;padding:5px;box-shadow:inset 0 3px 0 #0005}
+.seg button{border-color:transparent;background:none;box-shadow:none;color:var(--soft);padding:4px;min-height:44px}.seg button[aria-pressed=true]{color:#fff;border-color:var(--edge);background:linear-gradient(#8a5cf5,#5a34d0)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#main{font-size:clamp(23px,7vw,30px);min-height:70px}
+#online{display:grid;gap:12px}.join{display:grid;grid-template-columns:1fr auto;gap:10px}
+</style>
+<main id="home">
+ <div class="top"><span class="f" style="font-size:19px;color:var(--soft)" data-t="tag"></span><div><button class="round" data-lang style="font-size:18px"></button><button class="round" data-snd></button><button class="round" data-help></button></div></div>
+ <svg id="logo" viewBox="0 0 400 300" role="img" aria-label="دزد الماس, Diamond Thief">
+  <g class="bob"><use href="#ca" x="14" y="8" width="136" height="136"/></g><g class="bob y"><use href="#cb" x="250" y="8" width="136" height="136"/></g><g class="spin"><use href="#gem" x="146" y="0" width="108" height="108"/></g>
+  <g stroke-linejoin="round" class="fa"><g transform="translate(200 182) rotate(-3)" style="font-size:84px"><text y="13" fill="#170b45" stroke="#170b45" stroke-width="16">دزد</text><text y="8" fill="#b8430a" stroke="#b8430a" stroke-width="6">دزد</text><text fill="#ffc928" stroke="#fff0a0" stroke-width="2.500">دزد</text></g><g transform="translate(200 274) rotate(-3)" style="font-size:112px"><text y="14" fill="#170b45" stroke="#170b45" stroke-width="22">الماس</text><text y="9" fill="#0a63c9" stroke="#0a63c9" stroke-width="8">الماس</text><text fill="#d3f6ff" stroke="#fff" stroke-width="2.500">الماس</text></g></g>
+  <g stroke-linejoin="round" class="en"><g transform="translate(200 192) rotate(-3)" style="font-size:88px"><text y="13" fill="#170b45" stroke="#170b45" stroke-width="17">Diamond</text><text y="8" fill="#0a63c9" stroke="#0a63c9" stroke-width="6">Diamond</text><text fill="#d3f6ff" stroke="#fff" stroke-width="2.500">Diamond</text></g><g transform="translate(200 274) rotate(-3)" style="font-size:92px"><text y="13" fill="#170b45" stroke="#170b45" stroke-width="18">Thief</text><text y="8" fill="#b8430a" stroke="#b8430a" stroke-width="6">Thief</text><text fill="#ffc928" stroke="#fff0a0" stroke-width="2.500">Thief</text></g></g></svg>
+ <div class="panel">
+  <div class="seg" id="seg" role="group" aria-label="طول بازی"><button data-g="3"></button><button data-g="4"></button><button data-g="5"></button></div>
+  <div id="online" hidden>
+   <div><label for="nn" data-t="you_name"></label><input id="nn" maxlength="16" autocomplete="off"></div>
+   <button id="quick" class="gold" style="font-size:28px;min-height:70px" data-t="quick"></button>
+   <button id="create" data-t="create"></button>
+   <div class="join"><input id="code" maxlength="5" dir="ltr" autocomplete="off" autocapitalize="characters" data-p="code"><button id="join" data-t="join"></button></div></div>
+  <div class="two" id="names"><div><label for="na" data-t="a"></label><input id="na" maxlength="16" data-p="p1" autocomplete="off"></div><div><label for="nb" data-t="b"></label><input id="nb" maxlength="16" data-p="p2" autocomplete="off"></div></div>
+  <button id="main" class="gold" data-t="hot"></button>
+  <div class="two"><button id="easy" data-t="easy" style="font-size:17px;padding:6px"></button><button id="pro" data-t="pro" style="font-size:17px;padding:6px"></button></div>
+  <p id="err" role="alert" style="text-align:center"></p>
+ </div></main>
+
+<style>
+#game{min-height:100%;max-width:480px;margin:auto;padding:10px 10px 18px;display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:3px 10px;border-radius:18px;transition:border-color .2s}
+.bar.on{border-color:var(--t);box-shadow:0 0 0 4px var(--ink),0 11px 0 var(--ink),0 0 24px 4px var(--t)}.a{--t:var(--a);--d:var(--a2)}.b{--t:var(--b);--d:var(--b2)}
+.bar>svg{width:46px;height:46px}.bar b{display:block;font:400 21px/1.25 Lalezar,Tahoma;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar small{font-size:14px;line-height:1.35;color:var(--soft);display:block}
+.coins{display:flex;align-items:center;gap:5px;font:400 28px/1 Lalezar,Tahoma;color:var(--gold)}.coins svg{width:26px;height:26px}
+.mini{display:grid;grid-template-columns:repeat(5,8px);gap:2px;background:var(--well);padding:4px;border-radius:9px}.mini i{height:8px;border-radius:3px;background:var(--t)}.mini i.o{background:#48379a}.mini i.g{background:#d8faff}.mini i.x{background:#e01e4b}
+#wrap{padding:9px;border-radius:24px;margin-block:4px;background:var(--well)}#board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:min(100%,max(270px,41vh));margin:auto}
+#board button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--t),#fff 38%),var(--t) 55%);box-shadow:inset 0 3px 0 #ffffff90,inset 0 -7px 0 var(--d);font-size:clamp(24px,8vw,38px);text-shadow:0 3px 0 var(--ink)}
+#board button svg{width:76%;height:76%}#board button.own svg{opacity:.8}
+#board button.open{background:#2e1c7c;box-shadow:inset 0 3px 0 #0006}#board button.boom{background:#e01e4b;box-shadow:inset 0 0 0 4px #ffb03a}#board button.gemo{background:#1f4fc4;box-shadow:inset 0 0 0 3px #7fe0ff}
+#board button.new{animation:pop .4s both}@keyframes pop{0%{transform:scale(.4) rotate(-20deg)}65%{transform:scale(1.15)}}
+#board .n{position:absolute;bottom:2px;inset-inline-end:7px;font-size:clamp(17px,5vw,23px)}#board .p{font:700 14px Vazirmatn,Tahoma;position:absolute;bottom:8px;text-shadow:0 1px 2px var(--ink),0 0 3px var(--ink)}
+#board .best{outline:4px solid var(--gold);outline-offset:-2px}#wrap.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#stage{padding:11px 13px 14px;display:grid;gap:9px;text-align:center;align-content:center;min-height:170px;flex:1}#stage h2{font-size:clamp(22px,6.2vw,30px)}#stage p{font-size:15px}#stage .gold{font-size:23px;min-height:58px;flex:1 1 170px}
+.loot{display:flex;justify-content:space-between;align-items:center;gap:10px}.keys{display:flex}.keys svg{width:27px;height:27px}.keys .u{opacity:.22}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools button{display:flex;align-items:center;justify-content:center;gap:8px}.tools svg{width:36px;height:36px}.tools [aria-pressed=true]{border-color:#fff;background:linear-gradient(#9a6cff,#6b43e0)}
+.lens{color:var(--gold)!important}#time{height:9px;border-radius:6px;background:var(--well);overflow:hidden}#time i{display:block;height:100%;border-radius:6px;background:var(--gold)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:14px;text-align:start}.stat div{background:var(--well);border-radius:16px;padding:8px 11px;border-top:4px solid var(--t)}.stat b{font:400 19px Lalezar,Tahoma}
+dialog{color:#fff;max-width:430px;width:calc(100% - 28px);padding:20px}dialog::backdrop{background:#0d0530cc}dialog[open]{display:grid;gap:11px}dialog{max-height:88vh;overflow:auto}#rl{display:grid;gap:9px}#rl p{display:grid;grid-template-columns:32px 1fr;gap:10px;font-size:15px;line-height:1.6}#rl svg{width:32px;height:32px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#ban{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:8;visibility:hidden;overflow:hidden}#ban div{width:100%;text-align:center;padding:20px 10px;font-size:clamp(40px,12vw,64px);line-height:1.05;background:linear-gradient(90deg,#4d2cc000,#5a2fe0 18% 82%,#4d2cc000)}#ban small{display:block;font-size:20px;line-height:1.4;color:var(--gold)}#ban.g div{background:linear-gradient(90deg,#ff9d1400,#f08a00 18% 82%,#ff9d1400);text-shadow:0 3px 0 #8a3c00}#ban.g small{color:#fff}
+#ban.go{visibility:visible}#ban.go div{animation:swipe 1.35s both}@keyframes swipe{0%{transform:translateX(-110%)}22%,74%{transform:none}100%{transform:translateX(110%)}}
+#wrap{position:relative;overflow:hidden}#door{position:absolute;inset:0;display:none;pointer-events:none}#door i{position:absolute;inset-block:0;width:51%;background:repeating-linear-gradient(0deg,#6a45dc 0 34px,#5a34c8 34px 37px);border:4px solid var(--edge)}#door i:first-child{left:0}#door i+i{right:0}#door svg{position:absolute;width:120px;left:calc(50% - 60px);top:calc(50% - 60px)}
+#door.go{display:block}#door.go svg{animation:wheel .95s both}#door.go i{animation:dl .95s cubic-bezier(.6,0,.3,1) both}#door.go i+i{animation-name:dr}@keyframes wheel{55%{transform:rotate(270deg);opacity:1}100%{transform:rotate(300deg) scale(2);opacity:0}}@keyframes dl{0%,50%{transform:none}100%{transform:translateX(-102%)}}@keyframes dr{0%,50%{transform:none}100%{transform:translateX(102%)}}
+body.golden #wrap{border-color:var(--gold);box-shadow:0 0 0 4px var(--ink),0 11px 0 var(--ink),0 0 34px 6px #ffc92899}body.golden #round{color:var(--gold)}
+.bar{position:relative}.bar.on>svg{animation:bob 1s ease-in-out infinite}.bar.hurt>svg{animation:sh .45s 2}.say{position:absolute;z-index:4;inset-inline-start:54px;top:-8px;background:#fff;color:var(--ink);border-radius:16px;padding:4px 14px;font:400 19px/1.4 Lalezar,Tahoma;box-shadow:0 4px 0 var(--ink)}
+#bagn{display:inline-block;color:var(--gold)}.hot #bagn{animation:pulse .5s infinite}#bagn.bump{animation:pop .4s}.full{color:#7dffb2!important}
+#board .peek{outline:3px dashed #7fe0ff;outline-offset:-4px}#board.scan button:not(:disabled){animation:pulse .7s infinite;outline:3px solid #7fe0ff;outline-offset:-3px}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kit button{font-size:16px;padding:3px 6px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:5px}.kit svg{width:26px;height:26px;flex:none}.kit button:disabled{opacity:.35}.kit button.sel{opacity:1;border-color:#fff;background:linear-gradient(#26b8e8,#1373c4)}.kit .tip{border-color:var(--gold);animation:pulse .8s infinite}
+.chat{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chat button{flex:1 0 auto;font-size:15px;min-height:44px;padding:3px 9px;border-radius:14px}
+</style>
+<main id="game" hidden>
+ <div class="top"><button id="quit" data-t="quit"></button><span class="f" id="round" style="font-size:20px;text-align:center"></span><div><button class="round" data-lang style="font-size:18px"></button><button class="round" data-snd></button><button class="round" data-help></button></div></div>
+ <div id="up"></div><div id="wrap" class="panel"><div id="board"></div><div id="door" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#a487ff" stroke="#170b45" stroke-width="6"/><circle cx="50" cy="50" r="31" fill="#5a34d0" stroke="#170b45" stroke-width="5"/><path d="M50 12v76M12 50h76M23 23l54 54M77 23L23 77" stroke="#ffc928" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="12" fill="#ffc928" stroke="#170b45" stroke-width="5"/></svg></div></div><div id="down"></div><section id="stage" class="panel" aria-live="polite"></section></main>
+<dialog id="help" class="panel"><h2 tabindex="-1" autofocus style="font-size:27px;outline:0" data-t="rules"></h2><div id="rl"></div><button id="ok" class="gold" data-t="got"></button></dialog>
+<div id="ban" aria-hidden="true"><div class="f"></div></div><canvas id="fx" aria-hidden="true"></canvas>
+<script src="engine.js"></script><script src="i18n.js"></script><script src="fx.js"></script><script src="game.js"></script></body></html>
